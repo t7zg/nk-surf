@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b2b">
+  <title>NK SURF — Jogo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="NK Surf início"><span class="brand-mark">NK</span><span>SURF</span></a>
+    <nav><button class="nav-btn active" data-view="game">Jogar</button><button class="nav-btn" data-view="ranking">Ranking</button><button class="nav-btn" data-view="admin">Administração</button></nav>
+    <div class="user-chip"><span class="avatar">🏄</span><span id="headerName">Visitante</span><b id="headerCoins">0 🪙</b></div>
+  </header>
+
+  <main>
+    <section id="gameView" class="view active">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">CORRA • DESVIE • COLETE</span>
+          <h1>PEGUE A ONDA.<br><em>DOMINE A PISTA.</em></h1>
+          <p>Desvie dos obstáculos, colete moedas e suba no ranking do NK SURF.</p>
+          <div class="hero-actions"><button class="primary" id="startBtn">▶ JOGAR AGORA</button><button class="secondary" id="howBtn">Como jogar</button></div>
+          <div class="stats-strip"><div><strong id="bestScore">0</strong><small>RECORDE</small></div><div><strong id="totalRuns">0</strong><small>PARTIDAS</small></div><div><strong id="totalCoins">0</strong><small>MOEDAS</small></div></div>
+        </div>
+        <div class="game-shell">
+          <div class="game-head"><span><i class="live-dot"></i> NK SURF RUN</span><span id="gameStatus">PRONTO</span></div>
+          <div class="game-stage" id="gameStage">
+            <canvas id="gameCanvas" width="900" height="520" aria-label="Área do jogo"></canvas>
+            <div class="game-overlay" id="gameOverlay"><div class="overlay-card"><div class="big-emoji">🏄‍♂️</div><h2>PRONTO PARA SURFAR?</h2><p>Toque em jogar e desvie dos obstáculos.</p><button class="primary" id="overlayStart">INICIAR PARTIDA</button></div></div>
+            <div class="hud"><span>PONTOS <b id="scoreHud">0</b></span><span>MOEDAS <b id="coinHud">0</b></span></div>
+          </div>
+          <div class="game-controls"><span>← → ou A / D para mover</span><span>Celular: toque nas laterais</span></div>
+        </div>
+      </div>
+      <section class="feature-row"><article><span>🌊</span><div><b>Vários cenários</b><small>Explore pistas e ambientes diferentes.</small></div></article><article><span>🪙</span><div><b>Junte moedas</b><small>Some moedas a cada partida.</small></div></article><article><span>🏆</span><div><b>Suba no ranking</b><small>Supere seu próprio recorde.</small></div></article></section>
+    </section>
+
+    <section id="rankingView" class="view narrow">
+      <div class="section-title"><span class="eyebrow">PLACAR GLOBAL</span><h1>RANKING <em>NK SURF</em></h1><p>Os melhores resultados registrados neste dispositivo.</p></div>
+      <div class="panel"><div class="panel-head"><b>🏆 Melhores jogadores</b><span class="muted">Por pontuação</span></div><div id="rankingList" class="ranking-list"></div></div>
+    </section>
+
+    <section id="adminView" class="view narrow">
+      <div id="adminLogin" class="login-card">
+        <div class="login-icon">🔐</div><span class="eyebrow">ÁREA RESTRITA</span><h1>PAINEL <em>ADMIN</em></h1>
+        <p>Acesso de demonstração para gerenciar os dados locais do jogo.</p>
+        <label>Usuário<input id="adminUser" autocomplete="username" value="admin"></label>
+        <label>Senha<input id="adminPass" type="password" autocomplete="current-password" placeholder="Digite a senha"></label>
+        <button class="primary full" id="loginBtn">ENTRAR NO PAINEL</button><small class="hint">Demonstração: usuário <b>admin</b> • senha <b>nksurf123</b></small>
+        <p class="error" id="loginError"></p>
+      </div>
+      <div id="adminPanel" hidden>
+        <div class="admin-heading"><div><span class="eyebrow">CONTROLE DO JOGO</span><h1>PAINEL <em>ADMIN</em></h1></div><button class="secondary" id="logoutBtn">Sair</button></div>
+        <div class="admin-stats"><div class="metric"><small>JOGADORES</small><b id="adminPlayers">0</b></div><div class="metric"><small>PARTIDAS</small><b id="adminRuns">0</b></div><div class="metric"><small>MOEDAS GERADAS</small><b id="adminCoins">0</b></div><div class="metric"><small>MAIOR PONTUAÇÃO</small><b id="adminBest">0</b></div></div>
+        <div class="panel admin-section"><div class="panel-head"><b>👥 Jogadores</b><button class="secondary small-btn" id="addPlayerBtn">+ Adicionar jogador</button></div><div class="table-wrap"><table><thead><tr><th>Jogador</th><th>Moedas</th><th>Recorde</th><th>Ações</th></tr></thead><tbody id="playersTable"></tbody></table></div></div>
+        <div class="panel admin-section"><div class="panel-head"><b>⚙️ Configurações</b></div><div class="settings-grid"><label>Nome exibido no jogo<input id="gameTitle" value="NK SURF"></label><label>Multiplicador de moedas<input id="coinMultiplier" type="number" min="1" max="10" value="1"></label></div><button class="primary" id="saveSettings">SALVAR CONFIGURAÇÕES</button></div>
+        <p class="security-note">⚠️ Este painel é uma demonstração local. Os dados ficam neste navegador e o login não protege um servidor. Antes de publicar na internet, é necessário conectar autenticação segura e banco de dados.</p>
+      </div>
+    </section>
+  </main>
+  <footer><span>© 2026 NK SURF</span><span>Feito para celular e computador</span></footer>
+  <dialog id="howDialog"><div class="dialog-content"><button class="close" id="closeHow">×</button><span class="eyebrow">GUIA RÁPIDO</span><h2>Como jogar</h2><ul><li>Use as setas ← → ou A / D para trocar de faixa.</li><li>No celular, toque no lado esquerdo ou direito da pista.</li><li>Desvie das barreiras e colete as moedas.</li><li>Quanto mais tempo sobreviver, maior será sua pontuação.</li></ul><button class="primary" id="gotIt">ENTENDI</button></div></dialog>
+  <script src="game.js"></script>
+</body>
+</html>
